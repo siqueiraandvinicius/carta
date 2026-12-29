@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<title>Chá de Lingerie da Rayane</title>
+<meta property="og:title" content="Chá de Lingerie da Rayane">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siqueiraandvinicius.github.io/carta/carta.jpg">
+<meta property="og:image:secure_url" content="https://siqueiraandvinicius.github.io/carta/carta.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Envelope rosa com um coração vermelho e a frase Chegou carta pra você">
+<meta property="og:description" content="Chegou carta pra você! 💌 Toque para abrir o convite e ver a lista de presentes.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://siqueiraandvinicius.github.io/carta/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://siqueiraandvinicius.github.io/carta/carta.jpg">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d0a1e">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>body{display:grid;place-content:center;min-height:100svh;margin:0;background:#550819;color:#fbe3df;text-align:center;font:20px Georgia,serif}img{max-width:100%;width:850px}p{padding:0 18px}a{color:inherit}</style>
+</head>
+<body>
+<main>
+<img src="carta.jpg" alt="Chegou carta pra você">
+<p id="msg" role="status">Abrindo o convite…</p>
+<noscript>Ative o JavaScript para abrir o convite.</noscript>
+</main>
+<script>
+const msg = document.getElementById("msg");
+const bytes = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+async function abrir(){
+  const v = new URLSearchParams(location.search).get('v');
+  if(!v || !/^[a-f0-9]{32}$/.test(v)) throw Error();
+  const key = await crypto.subtle.importKey('raw', Uint8Array.from(v.match(/../g),h=>parseInt(h,16)), 'AES-GCM',false,['decrypt']);
+  const data = bytes('uQ3fu6j4C13XqXW7aBhSZ48pD4Ww45rzwO2+QwtDYp0SKqFvKELotjCeQQlHFcVk9P7OrVRwTypAUSLnC1U85l4RI6Uy/fTEkGJ+kXQJbjXg2+RpQXyhu0KGctQSvJ4fVZA/fHGwwEIYCs7jK1tuFkhc17/cm9qSkjy0lRcKdHKPEuvx0dzpmkAX1Q==');
+  const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
+  const href = new TextDecoder().decode(raw);
+  if(!href.startsWith('https://script.google.com/macros/s/')) throw Error();
+  const a = document.createElement('a');
+  a.href=href;
+  a.textContent='Abrir o convite da Rayane';
+  msg.replaceChildren(a);
+  location.replace(href);
+}
+abrir().catch(()=>{msg.textContent='Use o link completo que você recebeu para abrir a carta.'});
+</script>
+</body></html>
